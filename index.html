@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quitou</title>
+<meta name="claude:search" content="Quitou é um app em português para cadastrar clientes e controlar quem está devendo. Registra dívidas e pagamentos parciais, mostra atrasos e abre a cobrança no WhatsApp. Visual azul escuro, parecido com uma caderneta de fiado.">
+<style>
+:root{--bg:#0a1a2f;--card:#13294a;--txt:#f2f6fc;--mut:#9bb4d4;--ok:#22c55e;--late:#ff6b6b;--blue:#4da3ff;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.4 system-ui,sans-serif}
+main{max-width:520px;margin:auto;padding:16px 16px 100px}
+h1{margin:0 0 16px;color:var(--blue)}h2{font-size:1.1rem;margin:20px 0 8px}
+.total{font-size:2.8rem;font-weight:800;margin:0;border-bottom:3px double var(--ok)}
+small{color:var(--mut)}.late{color:var(--late)}
+.item{background:var(--card);border-radius:12px;padding:12px;margin:8px 0}
+.row{display:flex;justify-content:space-between;gap:8px}
+input,textarea,select{width:100%;padding:12px;margin:4px 0;border-radius:8px;border:1px solid #35557f;background:var(--bg);color:var(--txt);font:inherit}
+button,.btn{display:inline-block;border:0;border-radius:8px;padding:11px 14px;margin:6px 6px 0 0;background:var(--ok);color:#04230f;font:600 1rem system-ui;text-decoration:none;cursor:pointer}
+.sec{background:#24456f;color:var(--txt)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#0f2340;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;margin:0;background:none;color:var(--mut);border-radius:0;padding:16px 0}
+nav button.on{color:var(--blue);box-shadow:inset 0 3px var(--blue)}
+body{background:linear-gradient(#0a1a2f,#061221) fixed}
+h1{text-align:center;margin-bottom:20px}h1 small{display:block;font:400 1rem system-ui}
+.hero{text-align:center;border:1px solid #1d3c66;border-radius:24px;padding:22px 16px;background:#0d1f37}
+.hero .total{border:0;text-shadow:0 0 24px #4da3ff88}
+.hero button{width:100%;margin-top:14px;padding:18px;border-radius:16px;background:#00c853;color:#fff;box-shadow:0 6px 24px #00c85355}
+.acoes{display:flex;justify-content:space-around;text-align:center}
+.acoes button{background:none;color:var(--txt);margin:0;padding:0;font-size:.9rem}
+.acoes span{display:block;width:64px;height:64px;margin:0 auto 8px;border-radius:18px;font-size:2rem;line-height:64px}
+nav span{display:block;font-size:1.5rem}
+h1{margin:0 0 28px;font-size:1.7rem}h1 small{font-size:1rem}
+.hero{padding:28px 20px;border-radius:28px;box-shadow:0 12px 30px #0007}
+.hero .total{font-size:3.3rem;margin:8px 0}
+.glow{height:3px;width:80%;margin:18px auto;background:linear-gradient(90deg,transparent,#4da3ff,transparent);box-shadow:0 0 14px #4da3ff}
+.item{background:#0d1f37;border:1px solid #1d3c66;border-radius:22px;padding:16px}
+.acoes{padding:20px 6px;align-items:flex-start}.acoes button{width:25%;font-size:.85rem}.acoes small{display:block;font-weight:400}
+.alerta{display:flex;gap:14px;align-items:center;margin:16px 0}.alerta i{flex:none;width:60px;height:60px;border-radius:50%;border:1px solid #ff4d4d;background:#3a2233;box-shadow:0 0 18px #ff4d4d66;font:normal 1.8rem/58px system-ui;text-align:center}
+nav{background:#0b1b31;border-top:1px solid #1d3c66}nav button.on{box-shadow:none}nav button.on span{filter:drop-shadow(0 0 8px #4da3ff)}
+.cfg summary,.cfg label{display:flex;align-items:center;gap:14px;cursor:pointer;list-style:none}.cfg summary::-webkit-details-marker{display:none}
+.cfg i{flex:none;width:52px;height:52px;border-radius:14px;background:#1c3f66;font:normal 1.6rem/52px system-ui;text-align:center}
+.cfg span{flex:1}.cfg small{display:block}.cfg input[type=checkbox]{width:28px;height:28px;accent-color:#00c853}
+body.claro{--bg:#eef4fc;--txt:#0a1a2f;--mut:#4a6488;--late:#c62828;background:var(--bg);color:var(--txt)}
+.claro .item,.claro .hero,.claro nav{background:#fff;border-color:#c5d6ee}.claro .cfg i{background:#dbe9fb}
+.acoes button{font-size:.76rem}
+.cards{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory}.cards>.item{flex:0 0 100%;scroll-snap-align:start}.cards>.item:not(:only-child){flex-basis:82%}
+.item.pag.paga{background:#1b5e3a}.botoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}.botoes button{margin:0;padding:14px 22px;background:#00c853;color:#fff;border-radius:14px}.botoes .azul{background:#2196f3}.botoes .verm{background:#f44336;box-shadow:0 0 0 1px #ff8a80}.pag input{color:var(--txt)}
+.botoes{flex-wrap:nowrap;gap:8px}.botoes button{flex:1;padding:14px 4px}
+h1 svg{display:block;margin:0 auto 8px;filter:drop-shadow(0 6px 14px #4da3ff55)}h1>span{display:block;font-size:2.2rem;font-weight:800;color:var(--txt);letter-spacing:-1px}
+.item.pag{padding:12px 16px;margin:6px 0}.pag summary{list-style:none;cursor:pointer}.pag summary::-webkit-details-marker{display:none}
+</style>
+</head>
+<body>
+<main><h1><svg viewBox="0 0 64 64" width="76" height="76" role="img" aria-label="Logo Quitou"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4da3ff"/><stop offset="1" stop-color="#00c853"/></linearGradient></defs><rect width="64" height="64" rx="18" fill="url(#lg)"/><circle cx="31" cy="31" r="18" fill="none" stroke="#fff" stroke-width="6"/><path d="M24 32l8 8 22-23" fill="none" stroke="#0a1a2f" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 32l8 8 22-23" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M39 43l11 11" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg><span>Quitou</span><small>Controle financeiro profissional</small></h1><div id="v"></div></main>
+<nav id="n"></nav>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+let db={c:[],d:[]},tab='Início',msg='';
+try{const s=JSON.parse(localStorage.getItem('quitou'));if(s&&s.c&&s.d)db=s}catch(e){}
+db.m=db.m||[];db.k=db.k||[];
+const $=id=>document.getElementById(id);
+const save=()=>{try{localStorage.setItem('quitou',JSON.stringify(db))}catch(e){msg='Não consegui salvar neste aparelho.'}sync()};
+const esc=t=>String(t||'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const R=n=>(n/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const cents=t=>{t=String(t).replace(/[^\d.,]/g,'');if(t.includes(',')||/^\d{1,3}(\.\d{3})+$/.test(t))t=t.replace(/\./g,'').replace(',','.');return Math.round(parseFloat(t)*100)||0};
+const hoje=()=>new Date().toLocaleDateString('sv');
+const falta=d=>d.valor-d.pago;
+const atrasada=d=>falta(d)>0&&d.venc&&d.venc<hoje();
+const soma=a=>a.reduce((s,d)=>s+falta(d),0);
+const br=s=>s?s.split('-').reverse().join('/'):'sem data';
+const cli=id=>db.c.find(c=>c.id==id)||{nome:'?'};
+
+function divida(d){
+  const c=cli(d.cli);let z=String(c.zap||'').replace(/\D/g,'');
+  if(z&&z.length<=11)z='55'+z;
+  const t=encodeURIComponent(`Olá, ${c.nome}! Passando para lembrar do valor de ${R(falta(d))} (${d.desc||'compra'}), vencimento: ${br(d.venc)}.`);
+  return `<div class="item"><div class="row"><b>${esc(c.nome)}</b><b>${R(falta(d))}</b></div>
+  <small class="${atrasada(d)?'late':''}">${esc(d.desc)} · ${falta(d)?(atrasada(d)?'Venceu ':'Vence ')+br(d.venc):'Quitada'} · pago ${R(d.pago)}</small>
+  ${falta(d)?`<input id="p${d.id}" inputmode="decimal" placeholder="Valor recebido (R$)"><button onclick="pagar(${d.id})">Registrar pagamento</button>${z?`<a class="btn sec" target="_blank" rel="noopener" href="https://wa.me/${z}?text=${t}">Cobrar no WhatsApp</a>`:''}`:''}${editor('d',d)}</div>`;
+}
+const lista=(a,vazio)=>a.length?grupos(a,divida):`<p><small>${vazio}</small></p>`;
+
+const telas={
+'Início':()=>{return `<div class="hero"><small>💳 Dívida atual</small><p class="total">${R(soma(db.m))}</p>
+  <small>📅 Mês atual: ${R(soma(db.m.filter(d=>d.venc.slice(0,7)==hoje().slice(0,7))))}</small><div class="glow"></div>
+  <button onclick="ir('Dívidas');$('fn').open=true">+ Adicionar dívida</button></div><h2>Ações rápidas</h2><div class="item acoes">${[['Financiamento','💵','#00c853','Financiamento<small>me devem</small>'],['Pagar','💰','#2196f3','Pagar<small>minha dívida</small>'],['Clientes','👥','#9c27b0','Clientes'],['Backup','💾','#ff9800','Backup']].map(([t,i,cor,n])=>`<button onclick="ir('${t}')"><span style="background:${cor}">${i}</span>${n}</button>`).join('')}</div><div class="item row" onclick="ir('Financiamento')"><b>A receber</b><b>${R(soma(db.d))}</b></div>`},
+'Dívidas':()=>`${db.k.length>1?`<small>${db.k.length} cartões · deslize para o lado ➡️</small>`:''}<div class="cards">${db.k.map(cartao).join('')}</div><details class="item" id="fn"><summary>➕ <b>Nova dívida</b></summary><select id="mk"><option value="0">Sem cartão</option>${db.k.map(c=>`<option value="${c.id}">${esc(c.nome)}</option>`).join('')}</select><input id="md" placeholder="Para quem devo / descrição"><input id="mv" inputmode="decimal" placeholder="Valor (R$)"><small>Vencimento</small><input id="mt" type="date"><input id="mn" inputmode="numeric" placeholder="Parcelas (vazio = à vista)"><button onclick="novaMinha()">Salvar dívida</button></details><h2>Minhas dívidas</h2>${grupos(db.m,minha)||'<p><small>Nenhuma dívida sua.</small></p>'}`,
+'Financiamento':()=>(db.c.length?`<details class="item"><summary>➕ <b>Novo financiamento</b></summary><select id="dc">${db.c.map(c=>`<option value="${c.id}">${esc(c.nome)}</option>`).join('')}</select>
+  <input id="dd" placeholder="Descrição"><input id="dv" inputmode="decimal" placeholder="Valor (R$)"><small>Vencimento</small><input id="dt" type="date">
+  <input id="dn" inputmode="numeric" placeholder="Parcelas (vazio = à vista)"><button onclick="novaDivida()">Salvar financiamento</button>`:`<p>Cadastre um cliente antes de lançar a dívida.</p><button onclick="ir('Clientes')">Cadastrar cliente</button>`)
+  +`</details><h2>Em aberto</h2>${lista(db.d.filter(falta),'Nenhuma dívida em aberto.')}`,
+'Clientes':()=>`<h2>Novo cliente</h2><input id="cn" placeholder="Nome"><input id="cz" inputmode="tel" placeholder="WhatsApp com DDD"><input id="ce" placeholder="Endereço (opcional)">
+  <button onclick="novoCliente()">Salvar cliente</button><h2>Clientes</h2>`+(db.c.map(c=>`<div class="item" onclick="ficha(${c.id})"><div class="row"><b>${esc(c.nome)}</b><b>${R(soma(db.d.filter(d=>d.cli==c.id)))}</b></div><small>${esc(c.zap)} ${esc(c.end)}</small></div>`).join('')||'<p><small>Nenhum cliente ainda.</small></p>'),
+'Pagar':()=>`<h2>💰 Registrar Pagamento</h2>${grupos(db.m.filter(falta),minha)||'<p><small>Você não tem dívida para pagar.</small></p>'}`,
+'Backup':()=>`<h2>💾 Backup</h2><textarea id="bk" rows="8" placeholder="Cole aqui um backup para restaurar"></textarea><button onclick="$('bk').value=JSON.stringify(db);$('bk').select()">Gerar backup</button><button class="sec" onclick="restaurar()">Restaurar</button><p><small>Restaurar substitui os dados atuais.</small></p>`,
+'Ficha':()=>{const c=cli(fc),a=db.d.filter(d=>d.cli==fc);return `<button class="sec" onclick="ir('Clientes')">‹ Voltar</button><h2>${esc(c.nome)}</h2><div class="item">${esc(c.zap)}<br>${esc(c.end)}<br>Deve: <b>${R(soma(a))}</b><br>Já pagou: <b>${R(a.reduce((s,d)=>s+d.pago,0))}</b><details><summary>✏️ Editar cliente</summary><input id="en" value="${esc(c.nome)}"><input id="ez" value="${esc(c.zap)}" placeholder="WhatsApp"><input id="ee" value="${esc(c.end)}" placeholder="Endereço"><button onclick="mudaCliente()">Salvar</button><button class="sec" onclick="apagaCliente(this)">Apagar cliente e dívidas</button></details></div>${acesso(c)}${lista(a,'Nenhuma dívida.')}`},
+'Config':()=>'<h2>⚙️ Configurações</h2>'
+  +cfg('💠','Minha chave Pix','Aparece para o cliente pagar',`<input id="px" placeholder="Sua chave Pix" value="${esc(db.pix)}"><button onclick="db.pix=$('px').value.trim();fim();aviso('Chave salva.')">Salvar chave</button>`)
+  +cfg('👤','Minha conta','Sair do app','<button class="sec" onclick="sair()">Sair da conta</button>')
+  +`<div class="item cfg"><label><i>🌙</i><span><b>Modo escuro</b><small>Alternar tema claro/escuro</small></span><input type="checkbox" ${db.claro?'':'checked'} onchange="db.claro=!this.checked;fim()"></label></div>`
+  +cfg('💳','Cartões','Adicionar, limite e cor',`<input id="kn" placeholder="Nome do cartão"><input id="kl" inputmode="decimal" placeholder="Limite (R$)"><small>Cor do cartão</small><input id="kc" type="color" value="#8a05be" style="height:52px"><input id="kv" inputmode="numeric" placeholder="Dia do vencimento da fatura"><button onclick="novoCartao()">Adicionar cartão</button>${db.k.map(c=>`<div class="item"><b>${esc(c.nome)}</b><input id="l${c.id}" inputmode="decimal" value="${(c.limite/100).toFixed(2).replace('.',',')}"><input id="c${c.id}" type="color" value="${c.cor}" style="height:52px"><input id="v${c.id}" inputmode="numeric" placeholder="Dia do vencimento" value="${c.dia||''}"><button onclick="mudaCartao(${c.id})">Salvar</button><button class="sec" onclick="tiraCartao(this,${c.id})">Remover</button></div>`).join('')}`)
+  +cfg('💾','Backup e restauração','Salvar ou restaurar seus dados',`<textarea id="bk" rows="6" placeholder="Cole aqui um backup para restaurar"></textarea><button onclick="$('bk').value=JSON.stringify(db);$('bk').select()">Gerar backup</button><button class="sec" onclick="restaurar()">Restaurar</button>`)
+  +cfg('🗑️','Limpar dados','Apagar todos os dados do app','<button class="sec" onclick="limpar(this)">Apagar tudo</button>')
+  +'<p><small>Mais opções</small></p>'
+  +cfg('🛡️','Privacidade','Onde ficam os dados','<p>Os dados ficam salvos na sua conta do Firebase. Cada cliente vê só as próprias dívidas. A cobrança abre o WhatsApp com o número e a mensagem do cliente.</p>')
+  +cfg('ℹ️','Sobre o app','Quitou','<p>Controle de clientes e das dívidas que eles têm com você.</p>')
+};
+const cfg=(i,t,s,corpo)=>`<details class="item cfg"><summary><i>${i}</i><span><b>${t}</b><small>${s}</small></span>›</summary>${corpo}</details>`;
+function usuario(){db.nome=$('un').value.trim();if($('us').value)db.senha=$('us').value;fim();aviso('Salvo.')}
+function entrar(){if($('sn').value!==db.senha)return aviso('Senha incorreta.');travado=false;render()}
+function render(){
+  document.body.classList.toggle('claro',!!db.claro);
+  if(travado){$('v').innerHTML='<div class="hero"><p>🔒 Digite sua senha</p><input id="sn" type="password"><button onclick="entrar()">Entrar</button></div>';$('n').innerHTML='';return}
+  const meu=!['Financiamento','Ficha','Clientes'].includes(tab);
+  const al=(meu?db.m:db.d).some(atrasada)?`<div class="item alerta"><i>🛡️</i><div><b>⚠️ Atenção! Dívida vencida</b><br>${meu?'Você tem pagamentos atrasados. Quite agora para evitar juros.':'Há clientes com pagamento atrasado.'}</div></div>`:'';
+  $('v').innerHTML=(msg?`<p class="late">${msg}</p>`:'')+(tab=='Início'?telas[tab]()+al+lembrete():al+telas[tab]());
+  $('n').innerHTML=Object.keys(telas).filter(t=>!['Financiamento','Pagar','Backup','Ficha'].includes(t)).map(t=>`<button class="${t==tab?'on':''}" onclick="ir('${t}')"><span>${{'Início':'🏠','Dívidas':'💳','Clientes':'👥','Config':'⚙️'}[t]}</span>${t}</button>`).join('');
+}
+function cartao(c){const u=soma(db.m.filter(d=>d.k==c.id));return `<div class="item" style="background:${c.cor};color:#fff;text-shadow:0 1px 3px #000${u>0&&u>=c.limite?';border:6px solid #ff2d2d':''}"><b>${esc(c.nome)}</b><br>Usado: ${R(u)}<br>Limite: ${R(c.limite)}<br>Disponível: ${R(c.limite-u)}<div style="height:8px;background:#0006;border-radius:4px"><div style="height:8px;border-radius:4px;background:#00ff88;width:${c.limite?Math.min(100,u/c.limite*100):0}%"></div></div></div>`}
+function novoCartao(){const nome=$('kn').value.trim();if(!nome)return aviso('Digite o nome do cartão.');db.k.push({id:Date.now(),nome,limite:cents($('kl').value),cor:$('kc').value});fim();aviso('Cartão adicionado.')}
+function mudaCartao(id){const c=db.k.find(x=>x.id==id);c.limite=cents($('l'+id).value);c.cor=$('c'+id).value;fim();aviso('Cartão salvo.')}
+function tiraCartao(b,id){if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Toque de novo para remover';return}db.k=db.k.filter(c=>c.id!=id);fim()}
+function minha(d){return `<div class="item"><div class="row"><b>${esc(d.desc)||'Dívida'}</b><b>${R(falta(d))}</b></div><small class="${atrasada(d)?'late':''}">${falta(d)?(atrasada(d)?'Venceu ':'Vence ')+br(d.venc):'Quitada'} · pago ${R(d.pago)}</small>${falta(d)?`<input id="m${d.id}" inputmode="decimal" placeholder="Valor pago (R$)"><button onclick="pagarMinha(${d.id})">Registrar pagamento</button>`:''}${editor('m',d)}</div>`}
+function novaMinha(){const valor=cents($('mv').value);if(!valor)return aviso('Digite o valor da dívida.');db.m.push({id:Date.now(),k:+$('mk').value,desc:$('md').value.trim(),valor,pago:0,venc:$('mt').value});fim()}
+function pagarMinha(id){const d=db.m.find(x=>x.id==id),v=cents($('m'+id).value);if(!v||v>falta(d))return aviso('Digite um valor até '+R(falta(d))+'.');d.pago+=v;fim()}
+function limpar(b){if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Toque de novo para apagar tudo';return}db={c:[],d:[],m:[],k:[],baixado:db.baixado,sair:[...(db.sair||[]),...db.c.map(c=>c.uid).filter(Boolean)]};fim()}
+function ir(t){tab=t;msg='';render();scrollTo(0,0)}
+function fim(){msg='';save();render()}
+function aviso(t){alertBox.textContent=t;alertBox.hidden=false;setTimeout(()=>alertBox.hidden=true,2500)}
+const alertBox=document.body.appendChild(document.createElement('div'));
+alertBox.hidden=true;alertBox.className='item';alertBox.style.cssText='position:fixed;left:16px;right:16px;bottom:80px;border:1px solid var(--late)';
+function novoCliente(){const nome=$('cn').value.trim();if(!nome)return aviso('Digite o nome do cliente.');
+  db.c.push({id:Date.now(),nome,zap:$('cz').value.trim(),end:$('ce').value.trim()});fim()}
+function novaDivida(){const valor=cents($('dv').value);if(!valor)return aviso('Digite o valor da dívida.');
+  db.d.push({id:Date.now(),cli:+$('dc').value,desc:$('dd').value.trim(),valor,pago:0,venc:$('dt').value});fim()}
+function avisar(id,t){const c=db.c.find(x=>x.id==id);if(c)c.av=[{t,em:Date.now()},...(c.av||[])].slice(0,30)}
+function pagar(id){const d=db.d.find(x=>x.id==id),v=cents($('p'+id).value);
+  if(!v||v>falta(d))return aviso('Digite um valor até '+R(falta(d))+'.');d.pago+=v;avisar(d.cli,`✅ Pagamento de ${R(v)} recebido${d.desc?' · '+d.desc:''}`);fim()}
+function restaurar(){try{const s=JSON.parse($('bk').value);if(!Array.isArray(s.c)||!Array.isArray(s.d))throw 0;
+  s.c.forEach(c=>c.id=+c.id);s.d.forEach(d=>{d.id=+d.id;d.valor=+d.valor;d.pago=+d.pago;if(!/^\d{4}-\d\d-\d\d$/.test(d.venc))d.venc=''});s.k=(Array.isArray(s.k)?s.k:[]).map(c=>({id:+c.id,nome:String(c.nome||''),dia:+c.dia||0,limite:+c.limite||0,cor:/^#[0-9a-f]{6}$/i.test(c.cor)?c.cor:'#8a05be'}));s.m=(Array.isArray(s.m)?s.m:[]).map(d=>({id:+d.id,ok:!!d.ok,k:+d.k||0,desc:String(d.desc||''),valor:+d.valor,pago:+d.pago,venc:/^\d{4}-\d\d-\d\d$/.test(d.venc)?d.venc:''}));delete s.senha;s.baixado=db.baixado;db=s;fim();aviso('Backup restaurado.')}catch(e){aviso('Esse texto não é um backup válido.')}}
+let fc=0;
+const num=n=>(n/100).toFixed(2).replace('.',',');
+function ficha(id){fc=id;ir('Ficha')}
+function duplo(b){if(b.dataset.ok)return true;b.dataset.ok=1;b.textContent='Toque de novo para confirmar';return false}
+function editor(l,d){const i=l+d.id;return `<details><summary>✏️ Editar</summary><input id="ed${i}" value="${esc(d.desc)}" placeholder="Descrição"><input id="ev${i}" inputmode="decimal" value="${num(d.valor)}"><input id="et${i}" type="date" value="${d.venc}"><button onclick="editar('${l}',${d.id})">Salvar</button><button class="sec" onclick="apagar(this,'${l}',${d.id})">Apagar</button></details>`}
+function editar(l,id){const d=db[l].find(x=>x.id==id),i=l+id,v=cents($('ev'+i).value);if(!v||v<d.pago)return aviso('O valor não pode ser menor que o já pago.');d.valor=v;d.desc=$('ed'+i).value.trim();d.venc=$('et'+i).value;fim()}
+function apagar(b,l,id){if(!duplo(b))return;db[l]=db[l].filter(d=>d.id!=id);fim()}
+function mudaCliente(){const c=cli(fc),n=$('en').value.trim();if(!n)return aviso('Digite o nome.');c.nome=n;c.zap=$('ez').value.trim();c.end=$('ee').value.trim();fim()}
+function apagaCliente(b){if(!duplo(b))return;if(cli(fc).uid)db.sair=[...(db.sair||[]),cli(fc).uid];db.c=db.c.filter(c=>c.id!=fc);db.d=db.d.filter(d=>d.cli!=fc);save();ir('Clientes')}
+function mes(s,i){if(!s)return '';const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1+i,Math.min(d,new Date(y,m+i,0).getDate())).toLocaleDateString('sv')}
+function lancar(l,p,total,n,venc){if(!total)return aviso('Digite o valor da dívida.');n=Math.min(Math.max(parseInt(n)||1,1),72);if(n>1&&!venc)return aviso('Informe o vencimento da 1ª parcela.');const q=Math.floor(total/n),id=Date.now();for(let i=0;i<n;i++)db[l].push({...p,id:id+i,desc:(p.desc+(n>1?` (${i+1}/${n})`:'')).trim(),valor:q+(i?0:total-q*n),pago:0,venc:mes(venc,i)});if(l=='d')avisar(p.cli,`🧾 Nova conta: ${p.desc||'Compra'} de ${R(total)}${n>1?' em '+n+'x':''}`);fim()}
+function novaDivida(){lancar('d',{cli:+$('dc').value,desc:$('dd').value.trim()},cents($('dv').value),$('dn').value,$('dt').value)}
+function novaMinha(){const k=+$('mk').value,c=db.k.find(x=>x.id==k);let v=$('mt').value;if(!v&&c&&c.dia){const h=new Date(),m=h.getMonth()+(h.getDate()>c.dia?1:0);v=mes(new Date(h.getFullYear(),m,1).toLocaleDateString('sv').slice(0,8)+'31',0).slice(0,8)+String(Math.min(c.dia,new Date(h.getFullYear(),m+1,0).getDate())).padStart(2,'0')}lancar('m',{k,desc:$('md').value.trim()},cents($('mv').value),$('mn').value,v)}
+const dia=t=>Math.min(Math.max(parseInt(t)||0,0),31);
+function novoCartao(){const nome=$('kn').value.trim();if(!nome)return aviso('Digite o nome do cartão.');db.k.push({id:Date.now(),nome,limite:cents($('kl').value),cor:$('kc').value,dia:dia($('kv').value)});fim();aviso('Cartão adicionado.')}
+function mudaCartao(id){const c=db.k.find(x=>x.id==id);c.limite=cents($('l'+id).value);c.cor=$('c'+id).value;c.dia=dia($('v'+id).value);fim();aviso('Cartão salvo.')}
+function cartao(c){const a=db.m.filter(d=>d.k==c.id),u=soma(a),p=c.limite?u/c.limite*100:0,fat=i=>R(soma(a.filter(d=>d.venc.slice(0,7)==mes(hoje().slice(0,8)+'01',i).slice(0,7))));return `<div class="item" style="background:${c.cor};color:#fff;text-shadow:0 1px 3px #000${u>0&&u>=c.limite?';border:6px solid #ff2d2d':''}"><b>${esc(c.nome)}</b><br>Usado: ${R(u)}<br>Limite: ${R(c.limite)}<br>Disponível: ${R(c.limite-u)}<br>Fatura deste mês: ${fat(0)}<br>Próximo mês: ${fat(1)}${c.dia?`<br>Vence dia ${c.dia}`:''}<div style="height:8px;background:#0006;border-radius:4px"><div style="height:8px;border-radius:4px;background:${p>=100?'#ff2d2d':p>=70?'#ffd000':'#00ff88'};width:${Math.min(100,p)}%"></div></div></div>`}
+function lembrete(){return (db.c.length||db.m.length)&&!(Date.now()-db.bk<6048e5)?'<div class="item" onclick="ir(\'Backup\')">💾 Faça um backup para não perder seus dados. <b>Toque aqui.</b></div>':''}
+document.addEventListener('click',e=>{if(e.target.textContent=='Gerar backup'){db.bk=Date.now();save()}});
+function chave(d){const p=/\((\d+)\/\d+\)$/.exec(d.desc||'');return p?d.id-p[1]+1:d.id}
+function grupos(a,f){const todos=f===minha?db.m:db.d,prox=d=>falta(d)&&d.venc||'9';return [...new Set(a.slice().sort((x,y)=>prox(x).localeCompare(prox(y))).map(chave))].map(k=>{const g=todos.filter(d=>chave(d)==k).sort((x,y)=>x.id-y.id);if(g.length<2)return f(g[0]);const abertas=g.filter(falta);if(abertas.length&&!a.some(d=>chave(d)==k&&falta(d)))return '';const atual=abertas[0]||g[0],nome=f===minha?atual.desc.replace(/\s*\(\d+\/\d+\)$/,'')||'Dívida':cli(atual.cli).nome;return `<div class="item"><div class="row"><b>${esc(nome)}</b><b>Falta ${R(soma(g))}</b></div><small>${g.length-abertas.length} de ${g.length} parcelas pagas</small>${f(atual)}<details><summary>Ver todas as parcelas</summary>${g.filter(d=>d!==atual).map(f).join('')}</details></div>`}).join('')}
+function abrir(id){const e=$(id);e.hidden=!e.hidden}
+function minha(d){const c=db.k.find(x=>x.id==d.k),p=/\/(\d+)\)$/.exec(d.desc||''),dias=d.venc?Math.round((new Date(d.venc)-new Date(hoje()))/864e5):null,i='m'+d.id,aberta=falta(d)>0;
+return `<div class="item pag ${aberta?'':'paga'}"><b>${esc(d.desc)||'Dívida'}${c?' - '+esc(c.nome):''}</b><br>💰 ${R(aberta?falta(d):d.valor)} | ${p?p[1]:1}x<br>📅 ${br(d.venc)}${aberta&&dias!==null?` (${dias} ${Math.abs(dias)==1?'dia':'dias'})`:''}${aberta?'':' · Quitada'}<div class="botoes">${aberta?`<button onclick="abrir('pg${i}')">Pagar</button>`:''}<button class="azul" onclick="abrir('ee${i}')">Editar</button><button class="verm" onclick="apagar(this,'m',${d.id})">Excluir</button></div>
+<div id="pg${i}" hidden><input id="${i}" inputmode="decimal" value="${num(falta(d))}"><button onclick="pagarMinha(${d.id})">Confirmar pagamento</button></div>
+<div id="ee${i}" hidden><input id="ed${i}" value="${esc(d.desc)}"><input id="ev${i}" inputmode="decimal" value="${num(d.valor)}"><input id="et${i}" type="date" value="${d.venc}"><button onclick="editar('m',${d.id})">Salvar</button></div></div>`}
+const sufixo=/\s*\((\d+)\/(\d+)\)$/;
+function grupos(a,f){const todos=f===minha?db.m:db.d,prox=d=>d.venc||'9';return [...new Set(a.filter(falta).sort((x,y)=>prox(x).localeCompare(prox(y))).map(chave))].map(k=>{const g=todos.filter(d=>chave(d)==k).sort((x,y)=>x.id-y.id);return f(g.find(falta)||g[g.length-1])}).join('')}
+function minha(d){return bloco('m',d)}
+function divida(d){return bloco('d',d)}
+function bloco(l,d){const g=db[l].filter(x=>chave(x)==chave(d)),p=sufixo.exec(d.desc||''),n=p?+p[2]:1,desc=(d.desc||'').replace(sufixo,''),c=l=='m'?db.k.find(x=>x.id==d.k):cli(d.cli),titulo=l=='m'?(desc||'Dívida')+(c?' - '+c.nome:''):c.nome+(desc?' - '+desc:''),dias=d.venc?Math.round((new Date(d.venc)-new Date(hoje()))/864e5):null,i=l+d.id,campo=(l=='m'?'m':'p')+d.id;
+let z=l=='d'?String(c.zap||'').replace(/\D/g,''):'';if(z&&z.length<=11)z='55'+z;
+const t=encodeURIComponent(`Olá, ${l=='d'?c.nome:''}! Passando para lembrar do valor de ${R(falta(d))}, vencimento: ${br(d.venc)}.`);
+return `<details class="item pag"><summary><div class="row"><b>${esc(titulo)}</b><b>${R(falta(d)||d.valor)}</b></div><small class="${atrasada(d)?'late':''}">${p?p[1]:1}/${n} · ${br(d.venc)}${falta(d)&&dias!==null?` · ${dias} ${Math.abs(dias)==1?'dia':'dias'}`:''} ▾</small></summary>${n>1?`<small>Falta no total: ${R(soma(g))}</small>`:''}<div class="botoes">${falta(d)?`<button onclick="abrir('pg${i}')">Pagar</button>`:`<button onclick="finalizar('${l}',${d.id})">✅ Finalizar</button>`}<button class="azul" onclick="abrir('ee${i}')">Editar</button><button class="verm" onclick="excluir(this,'${l}',${d.id})">Excluir</button></div>${z&&falta(d)?`<a class="btn sec" target="_blank" rel="noopener" href="https://wa.me/${z}?text=${t}">Cobrar no WhatsApp</a>`:''}
+<div id="pg${i}" hidden><input id="${campo}" inputmode="decimal" value="${num(falta(d))}"><button onclick="${l=='m'?'pagarMinha':'pagar'}(${d.id})">Confirmar pagamento</button></div>
+<div id="ee${i}" hidden><input id="ed${i}" value="${esc(desc)}" placeholder="Descrição"><input id="ev${i}" inputmode="decimal" value="${num(d.valor)}"><input id="et${i}" type="date" value="${d.venc}"><button onclick="salvar('${l}',${d.id})">Salvar</button></div></details>`}
+function salvar(l,id){const d=db[l].find(x=>x.id==id),e=$('ed'+l+id);e.value=e.value.trim()+(sufixo.exec(d.desc||'')||[''])[0];editar(l,id)}
+function excluir(b,l,id){if(!duplo(b))return;const k=chave(db[l].find(x=>x.id==id));db[l]=db[l].filter(x=>chave(x)!=k);fim()}
+function finalizar(l,id){const k=chave(db[l].find(x=>x.id==id));db[l].forEach(x=>{if(chave(x)==k)x.ok=true});fim()}
+const DONO='kqklyM3EQiZAmyBZelmm8yJX5RJ2';
+const FB={apiKey:"AIzaSyCskhfaQ9JdxAkMwZz9CVxoFWeaDCWCRKA",authDomain:"quitou-7b027.firebaseapp.com",projectId:"quitou-7b027",storageBucket:"quitou-7b027.firebasestorage.app",messagingSenderId:"1003828164413",appId:"1:1003828164413:web:84d5d34bd69b426c43f754"};
+let travado=false,auth,fs,extra,pronto=false,vez=0,parar=null,enviado=null;
+delete db.senha;
+const topo=v=>{const h=document.querySelector&&document.querySelector('h1');if(h)h.hidden=!v};
+const tela=h=>{topo(true);$('v').innerHTML=h;$('n').innerHTML=''};
+const email=t=>t.includes('@')?t.trim():t.replace(/\D/g,'')+'@quitou.app';
+function login(erro){tela(`<div class="hero"><h2>Entrar</h2><input id="le" placeholder="E-mail ou WhatsApp com DDD" autocomplete="username"><input id="ls" type="password" placeholder="Senha" autocomplete="current-password"><button onclick="entrarConta()">Entrar</button>${erro?`<p class="late">${erro}</p>`:''}</div>`)}
+function entrarConta(){auth.signInWithEmailAndPassword(email($('le').value),$('ls').value).catch(()=>aviso('Não consegui entrar. Confira os dados e a internet.'))}
+function sair(){pronto=false;auth.signOut()}
+function sync(){if(!auth||!auth.currentUser||auth.currentUser.uid!=DONO)return;
+  const n=++vez;db.pend=true;guardar();if(!pronto)return;
+  const lote=fs.batch(),copia={...db};delete copia.pend;
+  lote.set(fs.doc('dono/dados'),{json:JSON.stringify(copia)});
+  const ativos=db.c.filter(c=>c.uid);
+  ativos.forEach(c=>lote.set(fs.doc('clientes/'+c.uid),{nome:c.nome,pix:db.pix||'',avisos:c.av||[],dividas:db.d.filter(d=>d.cli==c.id).map(d=>({g:chave(d),desc:d.desc||'',valor:d.valor,pago:d.pago,venc:d.venc||''}))}));
+  (db.sair||[]).filter(u=>!ativos.some(c=>c.uid==u)).forEach(u=>lote.delete(fs.doc('clientes/'+u)));
+  lote.commit().then(()=>{if(n==vez){db.pend=false;db.sair=[];guardar()}}).catch(()=>aviso('Não consegui enviar para a internet.'))}
+function guardar(){try{localStorage.setItem('quitou',JSON.stringify(db))}catch(e){}}
+async function abrirDono(){tela('<p>Carregando seus dados…</p>');
+  try{const r=await fs.doc('dono/dados').get({source:'server'});
+    if(r.exists&&!(db.pend&&db.baixado))db=JSON.parse(r.data().json);
+    db.m=db.m||[];db.k=db.k||[];db.baixado=true;pronto=true;save();render()}
+  catch(e){if(db.baixado){render();aviso('Sem conexão. Abra de novo com internet para enviar.')}
+    else tela('<div class="hero"><p>Não consegui baixar seus dados. Verifique a internet.</p><button onclick="abrirDono()">Tentar de novo</button><button class="sec" onclick="sair()">Sair</button></div>')}}
+let ficha_=null,uidC='',aba='';
+function abrirCliente(uid){uidC=uid;aba='';ficha_=null;tela('<p>Carregando…</p>');
+  parar=fs.doc('clientes/'+uid).onSnapshot(r=>{ficha_=r.data()||{dividas:[]};telaCliente()},()=>tela('<p>Não consegui carregar.</p><button onclick="sair()">Sair</button>'))}
+const visto=()=>{try{return +localStorage.getItem('quitou-visto-'+uidC)||0}catch(e){return 0}};
+function abreAba(a){aba=a;try{history.pushState({q:1},'')}catch(e){}telaCliente();scrollTo(0,0);
+  if(a=='sino'){try{localStorage.setItem('quitou-visto-'+uidC,Date.now())}catch(e){}}}
+function voltar(){try{if(history.state){history.back();return}}catch(e){}aba='';telaCliente()}
+try{addEventListener('popstate',()=>{if(aba&&parar){aba='';telaCliente()}})}catch(e){}
+function copiarPix(){const i=$('pix');i.select();try{navigator.clipboard.writeText(i.value).then(()=>aviso('Chave Pix copiada.'),()=>aviso('Segure na chave para copiar.'))}catch(e){aviso('Segure na chave para copiar.')}}
+function telaCliente(){const x=ficha_,grupos={};
+  x.dividas.forEach((d,i)=>(grupos[d.g||'i'+i]=grupos[d.g||'i'+i]||[]).push(d));
+  const todos=Object.entries(grupos),abertas=todos.filter(([k,g])=>g.some(d=>falta(d)>0)).map(([k,g])=>({k,g,d:g.find(d=>falta(d)>0)})).sort((p,q)=>(p.d.venc||'9').localeCompare(q.d.venc||'9')),pagas=todos.filter(([k,g])=>g.every(d=>falta(d)<=0));
+  const nome=d=>esc((d.desc||'').replace(sufixo,''))||'Compra',parc=d=>{const m=sufixo.exec(d.desc||'');return m?` ${m[1]}/${m[2]}`:''};
+  const limite=new Date(Date.now()+3*864e5).toLocaleDateString('sv');
+  const vencendo=abertas.filter(a=>a.d.venc&&a.d.venc<=limite).map(a=>({t:`⏰ ${(a.d.desc||'Compra')}: ${atrasada(a.d)?'venceu':'vence'} ${br(a.d.venc)} · ${R(falta(a.d))}`}));
+  const avisos=x.avisos||[],novos=avisos.filter(a=>a.em>visto()).length+vencendo.length;
+  const cartao=({k,g,d})=>`<div class="item"><div class="row"><b>${nome(d)}${parc(d)}</b><b>${R(falta(d))}</b></div><small class="${atrasada(d)?'late':''}">${atrasada(d)?'Venceu ':'Vence '}${br(d.venc)}${g.length>1?' · falta no total '+R(soma(g)):''}</small><br><button onclick="abreAba('${esc(k)}')">Pagar</button></div>`;
+  const cab=t=>`<div style="display:flex;align-items:center;gap:8px"><button class="sec" aria-label="Voltar" onclick="voltar()">‹ Voltar</button><h2 style="margin:6px 0">${t}</h2></div>`;
+  if(aba=='sino'){tela(cab('Notificações')+([...vencendo,...avisos].map(a=>`<div class="item">${esc(a.t)}${a.em?`<br><small>${new Date(a.em).toLocaleDateString('pt-BR')}</small>`:''}</div>`).join('')||'<p><small>Nada por aqui.</small></p>'));topo(false);return}
+  const sel=abertas.find(a=>a.k==aba);
+  if(sel){const d=sel.d;tela(cab('Pagar com Pix')+`<div class="hero"><small>${nome(d)}${parc(d)}</small><p class="total">${R(falta(d))}</p><small class="${atrasada(d)?'late':''}">${atrasada(d)?'Venceu ':'Vence '}${br(d.venc)}</small></div>${x.pix?`<div class="item"><small>Chave Pix</small><input id="pix" readonly value="${esc(x.pix)}"><button style="width:100%;padding:16px" onclick="copiarPix()">Copiar chave Pix</button></div><p><small>Abra o app do seu banco, escolha Pix, cole a chave e confira o nome e o valor. A baixa aparece depois que o pagamento for confirmado.</small></p>`:'<div class="item">Chave Pix ainda não cadastrada. Fale com quem te vendeu.</div>'}`);topo(false);return}
+  aba='';
+  tela(`<div style="text-align:right"><button class="sec" aria-label="Notificações" onclick="abreAba('sino')">🔔${novos?` <b class="late">${novos}</b>`:''}</button></div><div class="hero"><small>${x.nome?'Olá, '+esc(x.nome):'Olá'}! Você deve</small><p class="total">${R(soma(x.dividas))}</p></div><h2>Em aberto</h2>${abertas.map(cartao).join('')||'<p><small>Nada em aberto.</small></p>'}${pagas.length?`<details class="item"><summary>Pagas (${pagas.length})</summary>${pagas.map(([k,g])=>`<p>✅ ${nome(g[0])} · ${R(g.reduce((t,d)=>t+d.valor,0))}</p>`).join('')}</details>`:''}<button class="sec" onclick="sair()">Sair</button>`)}
+function acesso(c){const z=String(c.zap||'').replace(/\D/g,'');
+  if(enviado&&enviado.id==c.id){const n=z.length<=11?'55'+z:z,t=encodeURIComponent(`Olá, ${c.nome}! Veja suas contas no Quitou: ${location.href.split('#')[0]}\nLogin: ${z}\nSenha: ${enviado.senha}`);
+    return `<div class="item">✅ Acesso criado.<br><a class="btn" target="_blank" rel="noopener" href="https://wa.me/${n}?text=${t}">Enviar acesso no WhatsApp</a></div>`}
+  if(c.uid)return '<div class="item">📲 Este cliente já tem o app. As dívidas são enviadas sozinhas.</div>';
+  return `<div class="item"><b>📲 App do cliente</b><br><small>Login: o WhatsApp dele</small><input id="as" placeholder="Crie uma senha (mínimo 6)"><button onclick="criarAcesso()">Criar acesso</button></div>`}
+async function criarAcesso(){const c=cli(fc),z=String(c.zap||'').replace(/\D/g,''),senha=$('as').value;
+  if(z.length<10)return aviso('Coloque o WhatsApp completo, com DDD, em Editar cliente.');
+  if(senha.length<6)return aviso('A senha precisa de 6 caracteres ou mais.');
+  const a=extra.auth();let u;
+  try{u=(await a.createUserWithEmailAndPassword(email(z),senha)).user}
+  catch(e){if(e.code!='auth/email-already-in-use')return aviso('Não consegui criar. Confira a internet.');
+    try{u=(await a.signInWithEmailAndPassword(email(z),senha)).user}catch(x){return aviso('Esse número já tem acesso com outra senha.')}}
+  if(u.uid==DONO)return aviso('Use o número do cliente.');
+  c.uid=u.uid;enviado={id:c.id,senha};a.signOut();fim()}
+try{firebase.initializeApp(FB);auth=firebase.auth();fs=firebase.firestore();extra=firebase.initializeApp(FB,'cadastro');
+  extra.auth().setPersistence(firebase.auth.Auth.Persistence.NONE);
+  tela('<p>Carregando…</p>');
+  auth.onAuthStateChanged(u=>{if(parar){parar();parar=null}pronto=false;enviado=null;tab='Início';
+    if(!u)login();else if(u.uid==DONO)abrirDono();else abrirCliente(u.uid)})}
+catch(e){tela('<p>Sem internet. Conecte e abra de novo.</p>')}
+</script>
+</body>
+</html>
